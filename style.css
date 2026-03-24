@@ -1,0 +1,99 @@
+:root {
+    --primary: #008B8B; 
+    --black: #000000;
+    --gray-light: #f3f3f3;
+    --text-dark: #333;
+}
+
+body, html { 
+    margin: 0; 
+    height: 100%; 
+    width: 100%;
+    font-family: 'Inter', sans-serif; 
+    overflow: hidden; /* Prevents whole-page scrolling */
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 40px; 
+    border-bottom: 1px solid #eee; 
+    height: 64px; /* Fixed height for easier calc */
+    background: white;
+    position: relative;
+    z-index: 1000; /* Stays above the map */
+}
+
+.nav-left, .tabs { display: flex; align-items: center; gap: 30px; }
+.logo { font-size: 24px; font-weight: bold; }
+
+.tab { 
+    background: none; border: none; font-size: 16px; font-weight: 500;
+    cursor: pointer; padding: 21px 0; border-bottom: 3px solid transparent;
+}
+.tab.active { border-bottom: 3px solid var(--black); }
+
+.signup-btn {
+    background: var(--black); color: white; border-radius: 20px;
+    padding: 8px 16px; border: none; cursor: pointer; font-weight: 500;
+    text-decoration: none;
+}
+
+/* THE SPLIT LAYOUT */
+.dashboard-container { 
+    display: flex; 
+    height: calc(100vh - 64px); 
+}
+
+.sidebar {
+    width: 400px; 
+    padding: 40px; 
+    background: white;
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05); 
+    z-index: 500; /* Lower than navbar, higher than map layers */
+    overflow-y: auto;
+}
+.map-area { 
+    flex: 1; 
+    position: relative; 
+    background: #e5e3df; 
+}
+
+#map-placeholder {
+    width: 100%; 
+    height: 100%; 
+    /* Leaflet handles its own centering; we remove flex here */
+}
+.leaflet-container {
+    background-color: #f0f0f0;
+}
+
+.leaflet-bar a {
+    color: var(--primary) !important;
+}
+
+/* FORM & BUTTONS */
+.input-group {
+    background: var(--gray-light); border-radius: 8px;
+    display: flex; align-items: center; padding: 12px; margin-bottom: 10px;
+}
+.input-group input {
+    background: transparent; border: none; width: 100%;
+    font-size: 16px; outline: none; margin-left: 10px;
+}
+
+.search-btn {
+    background: var(--black); color: white; padding: 15px;
+    border-radius: 8px; border: none; font-size: 18px; font-weight: bold;
+    cursor: pointer; margin-top: 20px;
+    transition: 0.2s;
+}
+
+.search-btn:hover {
+    background: var(--primary); 
+}

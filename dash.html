@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css/">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo">Agri<span style="color: #008B8B"> Share</span></div>
+                <div class="tabs">
+                    <button id="tab-borrow" class="tab active">Borrower</button>
+                    <button id="tab-provide" class="tab ">Provider</button>
+                </div>
+                </div>
+                <div class="nav-right"> 
+                    <a href="login.html"  class="button-style"><button class="signup-btn">Login</button></a>
+                    <button class="signup-btn">Connect Wallet</button>
+                </div>
+        </nav>
+        <div class="dashboard-container">
+            <aside class="sidebar" id="sidebar-content">
+            </aside>
+            <section class="map-area">
+                <div id="map-placeholder">
+                </div>
+            </section>
+        </div>
+        <script src="app.js"></script>
+    </body>
+</html>
